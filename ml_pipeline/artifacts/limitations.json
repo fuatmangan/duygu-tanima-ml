@@ -1,0 +1,177 @@
+{
+  "model_evaluated": "HistGradientBoosting",
+  "macro_roc_auc": 0.861,
+  "macro_pr_ap": 0.5505,
+  "per_class_roc_auc": {
+    "angry": 0.8348,
+    "disgust": 0.8982,
+    "fear": 0.7509,
+    "happy": 0.9509,
+    "sad": 0.8114,
+    "surprise": 0.9403,
+    "neutral": 0.8402
+  },
+  "per_class_pr_ap": {
+    "angry": 0.5193,
+    "disgust": 0.3808,
+    "fear": 0.3564,
+    "happy": 0.9005,
+    "sad": 0.4284,
+    "surprise": 0.7469,
+    "neutral": 0.5211
+  },
+  "per_class_test_f1": {
+    "angry": 0.4861,
+    "disgust": 0.3561,
+    "fear": 0.2951,
+    "happy": 0.8156,
+    "sad": 0.4369,
+    "surprise": 0.6791,
+    "neutral": 0.5041
+  },
+  "brightness_subgroups": {
+    "Düşük (<115)": {
+      "count": 2244,
+      "f1_macro": 0.4879,
+      "accuracy": 0.5504
+    },
+    "Orta (115–143)": {
+      "count": 2249,
+      "f1_macro": 0.5003,
+      "accuracy": 0.5678
+    },
+    "Yüksek (>143)": {
+      "count": 2244,
+      "f1_macro": 0.5182,
+      "accuracy": 0.5771
+    }
+  },
+  "head_angle_subgroups": {
+    "Ön Cephe (≤0.151)": {
+      "count": 5053,
+      "f1_macro": 0.522,
+      "accuracy": 0.5804
+    },
+    "Açılı/Yan (>0.151)": {
+      "count": 1684,
+      "f1_macro": 0.4616,
+      "accuracy": 0.519
+    }
+  },
+  "top_confusion_pairs": [
+    {
+      "true_emotion": "neutral",
+      "predicted_emotion": "sad",
+      "count": 252,
+      "rate_of_true_class_pct": 20.93
+    },
+    {
+      "true_emotion": "sad",
+      "predicted_emotion": "neutral",
+      "count": 241,
+      "rate_of_true_class_pct": 22.31
+    },
+    {
+      "true_emotion": "fear",
+      "predicted_emotion": "sad",
+      "count": 199,
+      "rate_of_true_class_pct": 21.22
+    },
+    {
+      "true_emotion": "fear",
+      "predicted_emotion": "neutral",
+      "count": 164,
+      "rate_of_true_class_pct": 17.48
+    },
+    {
+      "true_emotion": "fear",
+      "predicted_emotion": "surprise",
+      "count": 150,
+      "rate_of_true_class_pct": 15.99
+    },
+    {
+      "true_emotion": "angry",
+      "predicted_emotion": "neutral",
+      "count": 136,
+      "rate_of_true_class_pct": 15.16
+    },
+    {
+      "true_emotion": "sad",
+      "predicted_emotion": "fear",
+      "count": 127,
+      "rate_of_true_class_pct": 11.76
+    },
+    {
+      "true_emotion": "angry",
+      "predicted_emotion": "sad",
+      "count": 125,
+      "rate_of_true_class_pct": 13.94
+    }
+  ],
+  "top_10_permutation_features": [
+    {
+      "feature": "bs_browInnerUp",
+      "importance_mean": 0.04403,
+      "importance_std": 0.00416
+    },
+    {
+      "feature": "mouth_open_ratio",
+      "importance_mean": 0.03308,
+      "importance_std": 0.004
+    },
+    {
+      "feature": "bs_jawOpen",
+      "importance_mean": 0.02643,
+      "importance_std": 0.00342
+    },
+    {
+      "feature": "bs_mouthSmileRight",
+      "importance_mean": 0.02343,
+      "importance_std": 0.00335
+    },
+    {
+      "feature": "bs_mouthSmileLeft",
+      "importance_mean": 0.01796,
+      "importance_std": 0.00223
+    },
+    {
+      "feature": "mouth_width_ratio",
+      "importance_mean": 0.01531,
+      "importance_std": 0.0017
+    },
+    {
+      "feature": "bs_eyeWideRight",
+      "importance_mean": 0.01127,
+      "importance_std": 0.00279
+    },
+    {
+      "feature": "brow_slope_left",
+      "importance_mean": 0.01074,
+      "importance_std": 0.0042
+    },
+    {
+      "feature": "right_eye_aspect_ratio",
+      "importance_mean": 0.01073,
+      "importance_std": 0.00228
+    },
+    {
+      "feature": "mouth_aspect_ratio",
+      "importance_mean": 0.00883,
+      "importance_std": 0.00247
+    }
+  ],
+  "pdp_target_class": "surprise",
+  "measured_limitations": [
+    "En düşük sınıf başarımı: 'Korkmuş' (fear) sınıfında F1=0.2951 (en yüksek 'Mutlu': F1=0.8156). Sınıf dengesizliği ve ince yüz kası farkları belirleyicidir.",
+    "Işık hassasiyeti: Düşük parlaklık grubunda Macro F1=0.4879, orta parlaklıkta 0.5003, yüksek parlaklıkta 0.5182 ölçülmüştür (düşük vs yüksek farkı: -0.0303).",
+    "Baş açısı etkisi: Ön cephe karelerinde Macro F1=0.5220, açılı/yan yüzlerde 0.4616 ölçülmüştür (fark: -0.0604).",
+    "Yüz tespiti kaybı: FER-2013 ham karelerinin %6.14 kadarı (2203 görsel) MediaPipe FaceLandmarker tarafından tespit edilememiş veya bozuk olduğu için elenmiştir (tespit oranı: %93.86)."
+  ],
+  "domain_shift_risk": "Model 48x48 piksel boyutunda, gri tonlamalı ve web'den toplanmış eski FER-2013 görselleriyle eğitilmiştir. Modern telefon kameralarındaki yüksek çözünürlüklü, renkli, farklı açı/makyaj/gözlük/kısmi kapanma içeren selfie'lerde veri kayması (domain shift) nedeniyle performans farklılıkları görülebilir.",
+  "prohibited_uses": [
+    "Tıbbi, psikiyatrik veya psikolojik tanı koyma",
+    "İşe alım, mülakat ve insan kaynakları değerlendirme süreçleri",
+    "Sınav gözetimi, öğrenci dikkat/duygu puanlaması",
+    "Kolluk kuvvetleri, güvenlik veya birey gözetimi"
+  ]
+}

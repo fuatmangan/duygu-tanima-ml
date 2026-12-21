@@ -1,0 +1,192 @@
+{
+  "split_strategy": "StratifiedShuffleSplit (80% train / 20% test, random_state=42)",
+  "train_rows": 26947,
+  "test_rows": 6737,
+  "num_features": 37,
+  "train_class_distribution": {
+    "angry": {
+      "count": 3586,
+      "pct": 13.31
+    },
+    "disgust": {
+      "count": 410,
+      "pct": 1.52
+    },
+    "fear": {
+      "count": 3752,
+      "pct": 13.92
+    },
+    "happy": {
+      "count": 6992,
+      "pct": 25.95
+    },
+    "sad": {
+      "count": 4322,
+      "pct": 16.04
+    },
+    "surprise": {
+      "count": 3070,
+      "pct": 11.39
+    },
+    "neutral": {
+      "count": 4815,
+      "pct": 17.87
+    }
+  },
+  "imbalance_ratio_max_to_min": 17.05,
+  "total_missing_values_train": 0,
+  "missing_counts_train": {
+    "left_eye_aspect_ratio": 0,
+    "right_eye_aspect_ratio": 0,
+    "left_brow_height": 0,
+    "right_brow_height": 0,
+    "brow_inner_distance": 0,
+    "brow_slope_left": 0,
+    "brow_slope_right": 0,
+    "mouth_aspect_ratio": 0,
+    "mouth_width_ratio": 0,
+    "mouth_open_ratio": 0,
+    "lip_corner_pull_left": 0,
+    "lip_corner_pull_right": 0,
+    "upper_lip_to_nose_ratio": 0,
+    "jaw_drop_ratio": 0,
+    "eye_brow_asymmetry": 0,
+    "mouth_asymmetry": 0,
+    "bs_browDownLeft": 0,
+    "bs_browDownRight": 0,
+    "bs_browInnerUp": 0,
+    "bs_browOuterUpLeft": 0,
+    "bs_browOuterUpRight": 0,
+    "bs_eyeSquintLeft": 0,
+    "bs_eyeSquintRight": 0,
+    "bs_eyeWideLeft": 0,
+    "bs_eyeWideRight": 0,
+    "bs_jawOpen": 0,
+    "bs_mouthFrownLeft": 0,
+    "bs_mouthFrownRight": 0,
+    "bs_mouthSmileLeft": 0,
+    "bs_mouthSmileRight": 0,
+    "bs_mouthPressLeft": 0,
+    "bs_mouthPressRight": 0,
+    "bs_mouthPucker": 0,
+    "bs_mouthStretchLeft": 0,
+    "bs_mouthStretchRight": 0,
+    "bs_noseSneerLeft": 0,
+    "bs_noseSneerRight": 0
+  },
+  "top_outlier_features_iqr": [
+    {
+      "feature": "bs_mouthPucker",
+      "outlier_count": 4414,
+      "outlier_pct": 16.38
+    },
+    {
+      "feature": "bs_mouthFrownRight",
+      "outlier_count": 3969,
+      "outlier_pct": 14.73
+    },
+    {
+      "feature": "bs_mouthFrownLeft",
+      "outlier_count": 3877,
+      "outlier_pct": 14.39
+    },
+    {
+      "feature": "bs_mouthStretchLeft",
+      "outlier_count": 3806,
+      "outlier_pct": 14.12
+    },
+    {
+      "feature": "bs_browDownLeft",
+      "outlier_count": 3782,
+      "outlier_pct": 14.03
+    },
+    {
+      "feature": "bs_browDownRight",
+      "outlier_count": 3745,
+      "outlier_pct": 13.9
+    },
+    {
+      "feature": "bs_jawOpen",
+      "outlier_count": 3672,
+      "outlier_pct": 13.63
+    },
+    {
+      "feature": "bs_eyeWideRight",
+      "outlier_count": 3449,
+      "outlier_pct": 12.8
+    },
+    {
+      "feature": "bs_mouthStretchRight",
+      "outlier_count": 3372,
+      "outlier_pct": 12.51
+    },
+    {
+      "feature": "bs_eyeWideLeft",
+      "outlier_count": 3229,
+      "outlier_pct": 11.98
+    }
+  ],
+  "top_correlated_pairs": [
+    {
+      "feature_a": "bs_mouthSmileLeft",
+      "feature_b": "bs_mouthSmileRight",
+      "corr": 0.9786
+    },
+    {
+      "feature_a": "mouth_aspect_ratio",
+      "feature_b": "mouth_open_ratio",
+      "corr": 0.9678
+    },
+    {
+      "feature_a": "bs_mouthFrownLeft",
+      "feature_b": "bs_mouthFrownRight",
+      "corr": 0.9675
+    },
+    {
+      "feature_a": "bs_browDownLeft",
+      "feature_b": "bs_browDownRight",
+      "corr": 0.9028
+    },
+    {
+      "feature_a": "bs_browOuterUpLeft",
+      "feature_b": "bs_browOuterUpRight",
+      "corr": 0.8182
+    },
+    {
+      "feature_a": "brow_slope_right",
+      "feature_b": "lip_corner_pull_right",
+      "corr": -0.7928
+    },
+    {
+      "feature_a": "brow_slope_left",
+      "feature_b": "lip_corner_pull_left",
+      "corr": -0.7917
+    },
+    {
+      "feature_a": "bs_eyeWideLeft",
+      "feature_b": "bs_eyeWideRight",
+      "corr": 0.7762
+    },
+    {
+      "feature_a": "mouth_width_ratio",
+      "feature_b": "bs_mouthSmileLeft",
+      "corr": 0.7743
+    },
+    {
+      "feature_a": "mouth_width_ratio",
+      "feature_b": "bs_mouthSmileRight",
+      "corr": 0.7724
+    },
+    {
+      "feature_a": "mouth_aspect_ratio",
+      "feature_b": "bs_jawOpen",
+      "corr": 0.7551
+    },
+    {
+      "feature_a": "bs_browInnerUp",
+      "feature_b": "bs_browOuterUpRight",
+      "corr": 0.7472
+    }
+  ],
+  "leakage_note": "All EDA plots, statistics, missing counts, IQR outliers, and correlations were computed exclusively on train.csv."
+}

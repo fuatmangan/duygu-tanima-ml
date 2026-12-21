@@ -1,0 +1,547 @@
+{
+  "environment": {
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "gpu_used": false,
+    "hardware_note": "CPU only",
+    "libraries": {
+      "scikit_learn": "1.10.0",
+      "xgboost": "3.5.0",
+      "mediapipe": "1.5.0",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "joblib": "1.6.0"
+    }
+  },
+  "cv_protocol": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "selection_metric": "f1_macro",
+  "train_rows": 26947,
+  "test_rows": 6737,
+  "num_features": 37,
+  "feature_names": [
+    "left_eye_aspect_ratio",
+    "right_eye_aspect_ratio",
+    "left_brow_height",
+    "right_brow_height",
+    "brow_inner_distance",
+    "brow_slope_left",
+    "brow_slope_right",
+    "mouth_aspect_ratio",
+    "mouth_width_ratio",
+    "mouth_open_ratio",
+    "lip_corner_pull_left",
+    "lip_corner_pull_right",
+    "upper_lip_to_nose_ratio",
+    "jaw_drop_ratio",
+    "eye_brow_asymmetry",
+    "mouth_asymmetry",
+    "bs_browDownLeft",
+    "bs_browDownRight",
+    "bs_browInnerUp",
+    "bs_browOuterUpLeft",
+    "bs_browOuterUpRight",
+    "bs_eyeSquintLeft",
+    "bs_eyeSquintRight",
+    "bs_eyeWideLeft",
+    "bs_eyeWideRight",
+    "bs_jawOpen",
+    "bs_mouthFrownLeft",
+    "bs_mouthFrownRight",
+    "bs_mouthSmileLeft",
+    "bs_mouthSmileRight",
+    "bs_mouthPressLeft",
+    "bs_mouthPressRight",
+    "bs_mouthPucker",
+    "bs_mouthStretchLeft",
+    "bs_mouthStretchRight",
+    "bs_noseSneerLeft",
+    "bs_noseSneerRight"
+  ],
+  "emotion_labels": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "sad",
+    "surprise",
+    "neutral"
+  ],
+  "models": {
+    "Dummy (most_frequent)": {
+      "cv_f1_macro_mean": 0.0589,
+      "cv_f1_macro_std": 0.0,
+      "train_f1_macro_mean": 0.0589,
+      "train_f1_macro_std": 0.0,
+      "cv_accuracy_mean": 0.2595,
+      "cv_accuracy_std": 0.0001,
+      "cv_precision_macro_mean": 0.0371,
+      "cv_recall_macro_mean": 0.1429,
+      "overfit_gap_f1": 0.0,
+      "train_time_sec": 2.35,
+      "best_params": {
+        "strategy": "most_frequent"
+      },
+      "search_space": "baseline (no tuning)"
+    },
+    "Dummy (stratified)": {
+      "cv_f1_macro_mean": 0.1436,
+      "cv_f1_macro_std": 0.0031,
+      "train_f1_macro_mean": 0.1419,
+      "train_f1_macro_std": 0.0012,
+      "cv_accuracy_mean": 0.1755,
+      "cv_accuracy_std": 0.0039,
+      "cv_precision_macro_mean": 0.1437,
+      "cv_recall_macro_mean": 0.1436,
+      "overfit_gap_f1": -0.0017,
+      "train_time_sec": 1.79,
+      "best_params": {
+        "strategy": "stratified"
+      },
+      "search_space": "baseline (no tuning)"
+    },
+    "LogisticRegression": {
+      "cv_f1_macro_mean": 0.4346,
+      "cv_f1_macro_std": 0.0056,
+      "train_f1_macro_mean": 0.4397,
+      "train_f1_macro_std": 0.0017,
+      "cv_accuracy_mean": 0.5093,
+      "cv_accuracy_std": 0.0037,
+      "cv_precision_macro_mean": 0.4448,
+      "cv_recall_macro_mean": 0.4808,
+      "overfit_gap_f1": 0.0051,
+      "train_time_sec": 3.37,
+      "best_params": {
+        "clf__C": 10.0
+      },
+      "search_space": {
+        "clf__C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      }
+    },
+    "RandomForest": {
+      "cv_f1_macro_mean": 0.5599,
+      "cv_f1_macro_std": 0.0115,
+      "train_f1_macro_mean": 0.9458,
+      "train_f1_macro_std": 0.0017,
+      "cv_accuracy_mean": 0.5985,
+      "cv_accuracy_std": 0.0058,
+      "cv_precision_macro_mean": 0.5881,
+      "cv_recall_macro_mean": 0.5547,
+      "overfit_gap_f1": 0.3859,
+      "train_time_sec": 39.03,
+      "best_params": {
+        "clf__n_estimators": 200,
+        "clf__min_samples_leaf": 2,
+        "clf__max_features": "log2",
+        "clf__max_depth": 16
+      },
+      "search_space": {
+        "clf__n_estimators": [
+          150,
+          200
+        ],
+        "clf__max_depth": [
+          10,
+          14,
+          16
+        ],
+        "clf__min_samples_leaf": [
+          2,
+          4,
+          6
+        ],
+        "clf__max_features": [
+          "sqrt",
+          "log2"
+        ]
+      }
+    },
+    "MLP": {
+      "cv_f1_macro_mean": 0.5055,
+      "cv_f1_macro_std": 0.0173,
+      "train_f1_macro_mean": 0.5912,
+      "train_f1_macro_std": 0.0225,
+      "cv_accuracy_mean": 0.5729,
+      "cv_accuracy_std": 0.0074,
+      "cv_precision_macro_mean": 0.5594,
+      "cv_recall_macro_mean": 0.498,
+      "overfit_gap_f1": 0.0857,
+      "train_time_sec": 24.35,
+      "best_params": {
+        "clf__alpha": 0.0001,
+        "clf__hidden_layer_sizes": "(256, 128)"
+      },
+      "search_space": {
+        "clf__hidden_layer_sizes": [
+          "(128, 64)",
+          "(256, 128)"
+        ],
+        "clf__alpha": [
+          0.0001,
+          0.01,
+          0.1
+        ]
+      }
+    },
+    "HistGradientBoosting": {
+      "cv_f1_macro_mean": 0.5226,
+      "cv_f1_macro_std": 0.0062,
+      "train_f1_macro_mean": 0.714,
+      "train_f1_macro_std": 0.0114,
+      "cv_accuracy_mean": 0.5773,
+      "cv_accuracy_std": 0.007,
+      "cv_precision_macro_mean": 0.5162,
+      "cv_recall_macro_mean": 0.54,
+      "overfit_gap_f1": 0.1915,
+      "train_time_sec": 22.35,
+      "best_params": {
+        "clf__max_iter": 250,
+        "clf__max_depth": 10,
+        "clf__learning_rate": 0.05,
+        "clf__l2_regularization": 0.1
+      },
+      "search_space": {
+        "clf__max_iter": [
+          150,
+          250
+        ],
+        "clf__max_depth": [
+          6,
+          10
+        ],
+        "clf__learning_rate": [
+          0.05,
+          0.1
+        ],
+        "clf__l2_regularization": [
+          0.0,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    "XGBoost": {
+      "cv_f1_macro_mean": 0.5641,
+      "cv_f1_macro_std": 0.0121,
+      "train_f1_macro_mean": 0.9878,
+      "train_f1_macro_std": 0.0011,
+      "cv_accuracy_mean": 0.6097,
+      "cv_accuracy_std": 0.005,
+      "cv_precision_macro_mean": 0.6311,
+      "cv_recall_macro_mean": 0.5452,
+      "overfit_gap_f1": 0.4237,
+      "train_time_sec": 134.88,
+      "best_params": {
+        "clf__subsample": 0.8,
+        "clf__reg_alpha": 1.0,
+        "clf__n_estimators": 200,
+        "clf__max_depth": 7,
+        "clf__learning_rate": 0.1
+      },
+      "search_space": {
+        "clf__n_estimators": [
+          200,
+          300
+        ],
+        "clf__max_depth": [
+          5,
+          7
+        ],
+        "clf__learning_rate": [
+          0.05,
+          0.1
+        ],
+        "clf__subsample": [
+          0.8,
+          1.0
+        ],
+        "clf__reg_alpha": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      }
+    }
+  },
+  "ranked_models_by_cv_f1": [
+    "XGBoost",
+    "RandomForest",
+    "HistGradientBoosting",
+    "MLP",
+    "LogisticRegression"
+  ],
+  "best_cv_model": "XGBoost",
+  "exported_model": "HistGradientBoosting",
+  "test_evaluations": {
+    "Dummy (most_frequent)": {
+      "f1_macro": 0.0589,
+      "accuracy": 0.2595,
+      "precision_macro": 0.0371,
+      "recall_macro": 0.1429,
+      "per_class": {
+        "angry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 897
+        },
+        "disgust": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 102
+        },
+        "fear": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 938
+        },
+        "happy": {
+          "precision": 0.2595,
+          "recall": 1.0,
+          "f1": 0.412,
+          "support": 1748
+        },
+        "sad": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1080
+        },
+        "surprise": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 768
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1204
+        }
+      }
+    },
+    "Dummy (stratified)": {
+      "f1_macro": 0.1442,
+      "accuracy": 0.1772,
+      "precision_macro": 0.1443,
+      "recall_macro": 0.1441,
+      "per_class": {
+        "angry": {
+          "precision": 0.1254,
+          "recall": 0.1237,
+          "f1": 0.1246,
+          "support": 897
+        },
+        "disgust": {
+          "precision": 0.0085,
+          "recall": 0.0098,
+          "f1": 0.0091,
+          "support": 102
+        },
+        "fear": {
+          "precision": 0.1504,
+          "recall": 0.1461,
+          "f1": 0.1482,
+          "support": 938
+        },
+        "happy": {
+          "precision": 0.2669,
+          "recall": 0.2626,
+          "f1": 0.2647,
+          "support": 1748
+        },
+        "sad": {
+          "precision": 0.1662,
+          "recall": 0.1667,
+          "f1": 0.1664,
+          "support": 1080
+        },
+        "surprise": {
+          "precision": 0.1206,
+          "recall": 0.1263,
+          "f1": 0.1234,
+          "support": 768
+        },
+        "neutral": {
+          "precision": 0.1719,
+          "recall": 0.1736,
+          "f1": 0.1727,
+          "support": 1204
+        }
+      }
+    },
+    "HistGradientBoosting": {
+      "f1_macro": 0.5104,
+      "accuracy": 0.5651,
+      "precision_macro": 0.5022,
+      "recall_macro": 0.5298,
+      "per_class": {
+        "angry": {
+          "precision": 0.4942,
+          "recall": 0.4783,
+          "f1": 0.4861,
+          "support": 897
+        },
+        "disgust": {
+          "precision": 0.2901,
+          "recall": 0.4608,
+          "f1": 0.3561,
+          "support": 102
+        },
+        "fear": {
+          "precision": 0.373,
+          "recall": 0.2441,
+          "f1": 0.2951,
+          "support": 938
+        },
+        "happy": {
+          "precision": 0.8254,
+          "recall": 0.8061,
+          "f1": 0.8156,
+          "support": 1748
+        },
+        "sad": {
+          "precision": 0.4213,
+          "recall": 0.4537,
+          "f1": 0.4369,
+          "support": 1080
+        },
+        "surprise": {
+          "precision": 0.6306,
+          "recall": 0.7357,
+          "f1": 0.6791,
+          "support": 768
+        },
+        "neutral": {
+          "precision": 0.4808,
+          "recall": 0.5299,
+          "f1": 0.5041,
+          "support": 1204
+        }
+      }
+    },
+    "XGBoost": {
+      "f1_macro": 0.5516,
+      "accuracy": 0.6053,
+      "precision_macro": 0.6242,
+      "recall_macro": 0.5343,
+      "per_class": {
+        "angry": {
+          "precision": 0.5564,
+          "recall": 0.4894,
+          "f1": 0.5208,
+          "support": 897
+        },
+        "disgust": {
+          "precision": 0.8621,
+          "recall": 0.2451,
+          "f1": 0.3817,
+          "support": 102
+        },
+        "fear": {
+          "precision": 0.4819,
+          "recall": 0.3401,
+          "f1": 0.3987,
+          "support": 938
+        },
+        "happy": {
+          "precision": 0.7972,
+          "recall": 0.8501,
+          "f1": 0.8228,
+          "support": 1748
+        },
+        "sad": {
+          "precision": 0.4621,
+          "recall": 0.4852,
+          "f1": 0.4734,
+          "support": 1080
+        },
+        "surprise": {
+          "precision": 0.72,
+          "recall": 0.7266,
+          "f1": 0.7233,
+          "support": 768
+        },
+        "neutral": {
+          "precision": 0.4899,
+          "recall": 0.6038,
+          "f1": 0.5409,
+          "support": 1204
+        }
+      }
+    }
+  },
+  "onnx_export": {
+    "model_name": "HistGradientBoosting",
+    "onnx_path": "C:\\Users\\manga\\OneDrive\\Desktop\\Duygu_analız\\ml_pipeline\\artifacts\\model.onnx",
+    "onnx_size_kb": 1576.47,
+    "parity_samples": 50,
+    "label_match_rate": 1.0,
+    "max_prob_diff": 1.7e-07,
+    "status": "verified"
+  },
+  "regularization_sweep": {
+    "logistic_regression_C": {
+      "C_values": [
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        50.0
+      ],
+      "train_f1_macro": [
+        0.411,
+        0.4301,
+        0.4375,
+        0.4395,
+        0.4397,
+        0.44
+      ],
+      "cv_f1_macro": [
+        0.4086,
+        0.427,
+        0.4329,
+        0.4339,
+        0.4346,
+        0.4343
+      ]
+    },
+    "random_forest_max_depth": {
+      "max_depth_values": [
+        "4",
+        "8",
+        "12",
+        "16",
+        "22",
+        "Sınırsız"
+      ],
+      "train_f1_macro": [
+        0.3563,
+        0.5178,
+        0.7922,
+        0.9461,
+        0.984,
+        0.9873
+      ],
+      "cv_f1_macro": [
+        0.3476,
+        0.4451,
+        0.5245,
+        0.5594,
+        0.5651,
+        0.5658
+      ]
+    }
+  }
+}
