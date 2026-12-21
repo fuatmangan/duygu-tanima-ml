@@ -1,0 +1,99 @@
+{
+  "dataset_name": "FER-2013 (AutumnQiu/fer2013 Parquet mirror)",
+  "source_url": "https://huggingface.co/datasets/AutumnQiu/fer2013",
+  "license_and_ethics": "FER-2013 is distributed for non-commercial academic research (Kaggle ICML 2013 challenge). Images were scraped from the web (48x48 grayscale), so noisy labels, demographic bias, and consent limitations apply. Do not use for medical diagnosis, hiring, or surveillance.",
+  "feature_extractor": "MediaPipe FaceLandmarker (float16, 478 landmarks + ARKit blendshapes)",
+  "num_features": 37,
+  "feature_names": [
+    "left_eye_aspect_ratio",
+    "right_eye_aspect_ratio",
+    "left_brow_height",
+    "right_brow_height",
+    "brow_inner_distance",
+    "brow_slope_left",
+    "brow_slope_right",
+    "mouth_aspect_ratio",
+    "mouth_width_ratio",
+    "mouth_open_ratio",
+    "lip_corner_pull_left",
+    "lip_corner_pull_right",
+    "upper_lip_to_nose_ratio",
+    "jaw_drop_ratio",
+    "eye_brow_asymmetry",
+    "mouth_asymmetry",
+    "bs_browDownLeft",
+    "bs_browDownRight",
+    "bs_browInnerUp",
+    "bs_browOuterUpLeft",
+    "bs_browOuterUpRight",
+    "bs_eyeSquintLeft",
+    "bs_eyeSquintRight",
+    "bs_eyeWideLeft",
+    "bs_eyeWideRight",
+    "bs_jawOpen",
+    "bs_mouthFrownLeft",
+    "bs_mouthFrownRight",
+    "bs_mouthSmileLeft",
+    "bs_mouthSmileRight",
+    "bs_mouthPressLeft",
+    "bs_mouthPressRight",
+    "bs_mouthPucker",
+    "bs_mouthStretchLeft",
+    "bs_mouthStretchRight",
+    "bs_noseSneerLeft",
+    "bs_noseSneerRight"
+  ],
+  "raw_total": 35887,
+  "extracted_total": 33684,
+  "corrupted_count": 0,
+  "no_face_detected_count": 2203,
+  "dropped_total": 2203,
+  "detection_rate": 0.9386,
+  "dropped_rate": 0.0614,
+  "per_class": {
+    "angry": {
+      "raw": 4953,
+      "extracted": 4483,
+      "dropped": 470,
+      "detection_rate": 0.9051
+    },
+    "disgust": {
+      "raw": 547,
+      "extracted": 512,
+      "dropped": 35,
+      "detection_rate": 0.936
+    },
+    "fear": {
+      "raw": 5121,
+      "extracted": 4690,
+      "dropped": 431,
+      "detection_rate": 0.9158
+    },
+    "happy": {
+      "raw": 8989,
+      "extracted": 8740,
+      "dropped": 249,
+      "detection_rate": 0.9723
+    },
+    "sad": {
+      "raw": 6077,
+      "extracted": 5402,
+      "dropped": 675,
+      "detection_rate": 0.8889
+    },
+    "surprise": {
+      "raw": 4002,
+      "extracted": 3838,
+      "dropped": 164,
+      "detection_rate": 0.959
+    },
+    "neutral": {
+      "raw": 6198,
+      "extracted": 6019,
+      "dropped": 179,
+      "detection_rate": 0.9711
+    }
+  },
+  "extraction_duration_sec": 64.53,
+  "workers_used": 8
+}
