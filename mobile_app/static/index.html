@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Duygu Tanıma ML</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Duygu Tanıma ML</h1>
+        <p class="subtitle">MediaPipe + ONNX Hibrit Analiz</p>
+      </div>
+      <span id="statusBadge" class="status-badge online" aria-live="polite">Çevrimiçi</span>
+    </header>
+
+    <div id="offlineBanner" class="banner banner-error hidden" role="alert">
+      İnternet bağlantısı yok. Tahmin için sunucu bağlantısı gerekiyor; Model Kartı önbellekten okunabilir.
+    </div>
+
+    <main class="content">
+      <!-- EKRAN 1: TAHMİN -->
+      <section id="screen-predict" class="screen active" aria-label="Duygu Tahmini">
+        <div class="card preview-card">
+          <div id="previewEmpty" class="preview-empty">
+            <div class="preview-icon" aria-hidden="true">📷</div>
+            <p class="preview-title">Yüz fotoğrafı seçin veya çekin</p>
+            <p class="preview-hint">En iyi sonuç için yüzünüzün net, düz ve aydınlık göründüğü bir kare kullanın.</p>
+          </div>
+          <img id="previewImage" class="preview-image hidden" alt="Seçilen yüz fotoğrafı önizlemesi" />
+        </div>
+
+        <div class="action-grid">
+          <button id="btnCamera" type="button" class="btn btn-primary">
+            <span aria-hidden="true">📸</span> Kamerayla Çek
+          </button>
+          <button id="btnGallery" type="button" class="btn btn-secondary">
+            <span aria-hidden="true">🖼️</span> Galeriden Seç
+          </button>
+        </div>
+
+        <!-- Gizli dosya girdileri -->
+        <input id="inputCamera" type="file" accept="image/*" capture="user" class="hidden" />
+        <input id="inputGallery" type="file" accept="image/*" class="hidden" />
+
+        <!-- Yükleniyor -->
+        <div id="loadingCard" class="card loading-card hidden" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Yüz analiz ediliyor…</p>
+        </div>
+
+        <!-- Hata / Uyarı -->
+        <div id="errorCard" class="banner banner-error hidden" role="alert"></div>
+
+        <!-- Sonuç -->
+        <div id="resultCard" class="card result-card hidden" aria-live="polite">
+          <div class="result-head">
+            <div class="result-emoji" id="resultEmoji" aria-hidden="true">😐</div>
+            <div class="result-main">
+              <div class="result-label-row">
+                <span id="resultEmotion" class="result-emotion">Nötr</span>
+                <span id="resultConfidence" class="result-confidence">%0</span>
+              </div>
+              <p id="resultSub" class="result-sub">Model çıkarım süresi hesaplanıyor</p>
+            </div>
+          </div>
+
+          <div id="lowConfWarning" class="banner banner-warning hidden" role="status">
+            ⚠️ Sonuç belirsiz, daha net ve aydınlık bir yüz fotoğrafı deneyin.
+          </div>
+
+          <h2 class="section-mini-title">Tüm 7 Duygu Sınıfı Olasılıkları</h2>
+          <div id="probBars" class="prob-list"></div>
+        </div>
+      </section>
+
+      <!-- EKRAN 2: MODEL KARTI -->
+      <section id="screen-card" class="screen" aria-label="Model Kartı">
+        <div id="cardLoading" class="card loading-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Model kartı yükleniyor…</p>
+        </div>
+        <div id="cardError" class="banner banner-error hidden" role="alert"></div>
+        <div id="cardContent" class="card-stack hidden"></div>
+      </section>
+    </main>
+
+    <!-- Kamera Modalı (desteklenen tarayıcılarda canlı kamera + izin reddi yakalama) -->
+    <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Canlı Kamera">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2>Kamera</h2>
+          <button id="btnCloseCamera" type="button" class="icon-btn" aria-label="Kapat">✕</button>
+        </div>
+        <video id="cameraVideo" autoplay playsinline muted class="camera-video"></video>
+        <div class="modal-actions">
+          <button id="btnCapture" type="button" class="btn btn-primary btn-full">Fotoğraf Çek</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabbar" aria-label="Alt Menü">
+      <button type="button" class="tab-btn active" data-target="screen-predict">
+        <span class="tab-icon" aria-hidden="true">😊</span>
+        <span>Tahmin</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="screen-card">
+        <span class="tab-icon" aria-hidden="true">📋</span>
+        <span>Model Kartı</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
