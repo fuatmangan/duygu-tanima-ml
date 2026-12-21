@@ -1,0 +1,20 @@
+# Raw dataset (downloaded automatically by 01_extract_features.py)
+data/raw/
+
+# Large processed CSV splits (keep extraction_summary.json for Model Card)
+data/processed/*.csv
+
+# Python cache & virtual envs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep ml_pipeline/artifacts/ tracked so Render deploys model.onnx + face_landmarker.task directly
